@@ -154,7 +154,11 @@ export class Dashboard {
 
         if (!confirm(pregunta)) return;
 
-        this.usuarioService.borradoLogico(fila.idUsuario).subscribe({
+        const peticion$ = activar
+            ? this.usuarioService.reactivar(fila.idUsuario)
+            : this.usuarioService.borradoLogico(fila.idUsuario);
+
+        peticion$.subscribe({
             next: () => {
                 this.usuarios.update(lista =>
                     lista.map(u => u.idUsuario === fila.idUsuario ? { ...u, isActive: activar } : u));
@@ -166,7 +170,7 @@ export class Dashboard {
             },
         });
     }
-
+    
     private borradoFisico(fila: UsuarioFila): void {
         if (!confirm(`¿Eliminar DEFINITIVAMENTE a ${fila.nombreCompleto}? No se puede deshacer.`)) return;
 

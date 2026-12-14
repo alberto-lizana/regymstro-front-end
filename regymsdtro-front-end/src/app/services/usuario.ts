@@ -55,10 +55,14 @@ export class UsuarioService {
         return this.http.delete<void>(`${this.base}/borrado-logico/${id}`);
     }
 
+    reactivar(id: number): Observable<void> {
+        return this.http.patch<void>(`${this.base}/admin/reactivar/${id}`, {});
+    }
+
     borradoFisico(id: number): Observable<void> {
         return this.http.delete<void>(`${this.base}/borrado-fisico/${id}`);
     }
-
+    
     modificarNombre(nombre: string): Observable<UsuarioResponseDto> {
         return this.http.patch<UsuarioResponseDto>(`${this.base}/modificar-nombre`, { nombre });
     }

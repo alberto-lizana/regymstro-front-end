@@ -1,6 +1,6 @@
 import { Component, inject, input, output, signal, OnInit } from '@angular/core';
 import { FormsModule, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Observable, forkJoin } from 'rxjs';
+import { Observable, concat, toArray } from 'rxjs';
 
 import { UsuarioService } from '../../services/usuario';
 import { UsuarioResponseDto } from '../../interfaces/usuario.interface';
@@ -16,10 +16,8 @@ export class AsignarRolPlan implements OnInit {
     private readonly usuarioService = inject(UsuarioService);
     private readonly fb = inject(NonNullableFormBuilder);
 
-    // Entrada: el usuario a editar
     readonly usuario = input.required<UsuarioResponseDto & { nombreCompleto: string }>();
 
-    // Salidas: el padre se entera
     readonly guardado = output<void>();
     readonly cancelado = output<void>();
 
@@ -60,7 +58,7 @@ export class AsignarRolPlan implements OnInit {
         this.guardando.set(true);
         this.error.set('');
 
-        forkJoin(cambios).subscribe({
+        concat(...cambios).pipe(toArray()).subscribe({
             next: () => {
                 this.guardando.set(false);
                 this.guardado.emit();

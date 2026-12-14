@@ -23,7 +23,7 @@ export class RestablecerPassword {
     codigo: ['', [Validators.required, Validators.pattern(/^\d{6}$/)]],
     nuevaPassword: ['', Validators.required],
   });
-
+  
   restablecer(): void {
     if (this.restablecerForm.invalid) {
       this.restablecerForm.markAllAsTouched();
@@ -36,11 +36,12 @@ export class RestablecerPassword {
     this.authService.restablecerPassword(this.restablecerForm.getRawValue()).subscribe({
       next: () => this.router.navigate(['/login']),
       error: (err: HttpErrorResponse) => {
+        console.error('Error restablecer:', err.status, err.error);
         this.cargando.set(false);
         this.mensajeError.set(
           err.status === 0
             ? 'No se pudo conectar con el servidor.'
-            : (err.error?.message ?? 'Código inválido o expirado.'),
+            : (err.error?.message ?? err.error?.mensaje ?? `Error ${err.status}`),
         );
       },
     });
